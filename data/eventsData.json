@@ -1,5 +1,30 @@
 ﻿[
   {
+    "id": "20261103-scewc-2026-visit",
+    "title": "KAIST Urban AI Institute Visits Smart City Expo World Congress 2026",
+    "category": "exhibition",
+    "start": "2026-11-03",
+    "end": "2026-11-05",
+    "place": "Barcelona, Spain",
+    "keyword": [
+      "SCEWC 2026",
+      "Smart Cities",
+      "Urban AI",
+      "Urban Data",
+      "International Exchange",
+      "Sustainable Cities"
+    ],
+    "participants": "KAIST Urban AI Institute team",
+    "desc": "The KAIST Urban AI Institute team visited Smart City Expo World Congress 2026 (SCEWC 2026) in Barcelona, Spain, from November 3–5, 2026. During the event, the team explored the latest smart city technologies and solutions, attended sessions on urban data and artificial intelligence, and exchanged insights with researchers and industry partners from around the world.\n\nThe visit offered opportunities to learn about emerging trends in smart city innovation, build international connections, and gain new perspectives on applying AI and data in urban environments. The institute looks forward to incorporating these insights into its ongoing research on data-driven urban analytics and advancing intelligent, sustainable, and human-centered urban systems.",
+    "photos": [
+      "assets/images/events/scewc_2026_20261103_01.jpg",
+      "assets/images/events/scewc_2026_20261103_02.jpg",
+      "assets/images/events/scewc_2026_20261103_03.jpg"
+    ],
+    "links": [],
+    "time": ""
+  },
+  {
     "id": "20261021-gs-cmu-kickoff",
     "title": "GS E&C × CMU Kick-Off Meeting: Advancing Urban AI and Digital Twins",
     "category": "international collaboration",
