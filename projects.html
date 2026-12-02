@@ -243,7 +243,21 @@
       var period = p.startYear ? (p.endYear ? (p.startYear === p.endYear ? '' + p.startYear : p.startYear + '–' + p.endYear) : p.startYear + '–Present') : '—';
 
       var sponsor = p.sponsor || '—';
-      return '<a class="grid grid-cols-[64px_1fr] sm:grid-cols-[80px_1fr] items-start gap-4 p-5 border border-slate-200 rounded-xl bg-slate-50 hover:bg-blue-50 hover:border-blue-300 hover:-translate-y-0.5 transition-all no-underline mb-3" href="' + (p.link || '#') + '" target="_blank" rel="noopener">'
+      var baseClass = 'grid grid-cols-[64px_1fr] sm:grid-cols-[80px_1fr] items-start gap-4 p-5 border border-slate-200 rounded-xl bg-slate-50 mb-3';
+      var link = (p.link || '').trim();
+      var open, close;
+      if (link) {
+        // External sites open in a new tab; internal pages stay in the same tab.
+        var external = /^https?:\/\//i.test(link);
+        open = '<a class="' + baseClass + ' hover:bg-blue-50 hover:border-blue-300 hover:-translate-y-0.5 transition-all no-underline" href="' + link + '"'
+          + (external ? ' target="_blank" rel="noopener"' : '') + '>';
+        close = '</a>';
+      } else {
+        // No destination yet: render a static card without link affordances.
+        open = '<div class="' + baseClass + '">';
+        close = '</div>';
+      }
+      return open
         + img
         + '<div class="flex flex-col gap-1 flex-1 min-w-0">'
         + '<span class="text-base sm:text-lg font-bold text-slate-900">' + p.fullname + (p.title ? ' <span class="text-slate-300 font-normal mx-1">|</span> <span class="text-slate-400 font-normal">' + p.title + '</span>' : '') + '</span>'
@@ -251,7 +265,7 @@
         + '<div class="grid grid-cols-2 max-sm:grid-cols-1 gap-2 mt-2">'
         + '<div class="bg-white border border-slate-200 rounded-lg p-2 text-center"><div class="text-[0.6rem] font-bold uppercase tracking-wider text-slate-400 mb-1">Period</div><div class="text-sm font-bold text-blue-900">' + period + '</div></div>'
         + '<div class="bg-white border border-slate-200 rounded-lg p-2 text-center"><div class="text-[0.6rem] font-bold uppercase tracking-wider text-slate-400 mb-1">Sponsor</div><div class="text-sm font-bold text-blue-900">' + sponsor + '</div></div>'
-        + '</div></div></a>';
+        + '</div></div>' + close;
     }
 
     var drcityEl = document.getElementById('drcity-projects');
