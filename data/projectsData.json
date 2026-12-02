@@ -28,8 +28,8 @@
     "title": "",
     "fullname": "Urban Heat, Urban Sales",
     "image": "/assets/images/projects/saif.png",
-    
-    
+    "link": "https://spacetime.kaist.ac.kr/#/research/uhus",
+    "type": "external",
     "startYear": 2025,
     "endYear": 2025,
     "funding": "",
