@@ -1,5 +1,28 @@
 ﻿[
   {
+    "id": "20261021-gs-cmu-kickoff",
+    "title": "GS E&C × CMU Kick-Off Meeting: Advancing Urban AI and Digital Twins",
+    "category": "international collaboration",
+    "start": "2026-10-21",
+    "end": "2026-10-21",
+    "place": "Online",
+    "keyword": [
+      "CAUS",
+      "GS E&C",
+      "CMU",
+      "Urban Digital Twins",
+      "Urban AI",
+      "International Collaboration"
+    ],
+    "participants": "Researchers from CMU, KAIST, New York University and Stanford University, alongside GS E&C practitioners",
+    "desc": "The Center for Advanced Urban Systems (CAUS) at KAIST Urban AI Institute held an online kick-off meeting with GS E&C and Carnegie Mellon University (CMU) on October 21, 2026, to launch a new research collaboration. GS E&C presented its smart city initiatives and the vision behind CAUS, while CMU researchers introduced a proposed digital twin framework for smart city management and research across the built environment, mobility, infrastructure and energy. The CAUS team also shared its research progress and future direction.\n\nDiscussions covered urban and social digital twins, ontologies for AI in the built environment, emerging mobility and autonomous predictive maintenance, agent-based models of human behavior, computational urban planning, and physics-informed AI for environmental and energy systems. The meeting concluded with a discussion of next steps for joint research, connecting GS E&C’s practical smart city experience with CMU and KAIST research in digital twins and Urban AI.",
+    "photos": [
+      "assets/images/events/cmu_kickoff_20261021.png"
+    ],
+    "links": [],
+    "time": ""
+  },
+  {
     "id": "20261015-mahmoud-abdelrahman-seminar",
     "title": "From Physics to Physical AI: The Evolution of Urban Digital Twins",
     "category": "seminar",
