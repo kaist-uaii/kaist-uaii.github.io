@@ -379,9 +379,23 @@
     }
   
     /* Workshop-specific content; shared tokens and spacing match conference2026.html. */
+    @media (min-width: 901px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    }
+
     #hero-title { white-space: normal; font-size: clamp(34px, 6vw, 72px); line-height: 1.05; }
     .workshop-kicker { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .workshop-subtitle { margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+    #overview .plain-list li {
+      font-size: clamp(17px, 1.8vw, 20px);
+      line-height: 1.75;
+      padding: 20px 0;
+    }
+    #overview .plain-list strong {
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--text);
+    }
     .audio-player { width: 100%; margin: 18px 0; }
     .research-label { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.2; letter-spacing: -.02em; }
     .time { font-size: 13px; color: var(--muted); margin-left: 8px; white-space: nowrap; }
@@ -409,7 +423,7 @@
     <div class="hero-actions"><a class="btn" href="#listen">Listen to the Research Map</a><a class="btn" href="#voices">Explore Research Voices</a></div>
     <div class="meta-grid" aria-label="Workshop information">
       <div class="meta-box"><p class="meta-label">Date and Time</p><p class="meta-value">December 10, 2026</p><p class="meta-value address"><time datetime="2026-12-10T14:30:00+09:00">Thursday, 2:30 PM</time>–<time datetime="2026-12-10T17:00:00+09:00">5:00 PM</time> (KST)</p></div>
-      <div class="meta-box"><p class="meta-label">Location</p><p class="meta-value address" id="venue">Haedong Information Room (Room 2602, 2F), Central Conference Wing, Mechanical Engineering Building (N7), KAIST</p></div>
+      <div class="meta-box"><p class="meta-label">Location</p><p class="meta-value address" id="venue">Haedong Information Room (Room 2602, 2F)<br>Central Conference Wing, Mechanical Engineering Building (N7)</p></div>
     </div>
   </section>
   <section class="section prose" id="overview">
