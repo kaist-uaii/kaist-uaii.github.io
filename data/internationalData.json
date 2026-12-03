@@ -1,5 +1,29 @@
 [
   {
+    "id": "i77",
+    "title": "AgentSUMO: An Agentic Framework for Interactive Simulation Scenario Generation in SUMO via Large Language Models",
+    "authors": "M. Jeong, J. Chang, Y. Yoon",
+    "conference": "106th TRB Annual Meeting",
+    "date": "2027",
+    "href": ""
+  },
+  {
+    "id": "i76",
+    "title": "When Old Is New: Can Aging Transportation Infrastructure Provide the Perfect Implementation Spots for Regional Air Mobility?",
+    "authors": "D. Yoon, S. Kim, Y. Yoon",
+    "conference": "106th TRB Annual Meeting",
+    "date": "2027",
+    "href": ""
+  },
+  {
+    "id": "10.1145/3799682.3839980",
+    "title": "SUMO-SimQA: A Benchmark for LLM Cross-File Reasoning over Traffic Simulation Files",
+    "authors": "J. Chang*, T. Yun*, M. Jeong, J. Park, Y. Yoon",
+    "conference": "CIKM '26: 35th ACM International Conference on Information and Knowledge Management (Short Paper)",
+    "date": "2026",
+    "href": "https://doi.org/10.1145/3799682.3839980"
+  },
+  {
     "id": "10.1145/3764921.3770151",
     "title": "Speak to Simulate: An LLM-Guided Agentic Framework for Traffic Simulation in SUMO",
     "authors": "M. Jeong, J. Chang, Y. Yoon",

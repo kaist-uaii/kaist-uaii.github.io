@@ -1,5 +1,29 @@
 [
   {
+    "id": "10.1038/s42949-026-00458-2",
+    "title": "Food deserts in context: How site-specific factors reshape food deserts discussion",
+    "authors": "Y Park, J Na, K Jang, D Lee, C Kwon, Y Yoon",
+    "date": "2026",
+    "journal": "npj Urban Sustainability",
+    "href": "https://doi.org/10.1038/s42949-026-00458-2"
+  },
+  {
+    "id": "10.1080/15472450.2026.2695352",
+    "title": "Incorporating traffic propagation impacts into dynamic graph diffusion convolutional network for traffic speed prediction",
+    "authors": "H. Shon, S. Kim, Y. Shin, Y. Yoon, J. Lee",
+    "date": "2026",
+    "journal": "Journal of Intelligent Transportation Systems",
+    "href": "https://doi.org/10.1080/15472450.2026.2695352"
+  },
+  {
+    "id": "2026-tnnls-topocl",
+    "title": "TopoCL: Topological Contrastive Learning for Time Series",
+    "authors": "N. Kim, H. Baik, Y. Yoon",
+    "date": "2026",
+    "journal": "IEEE Transactions on Neural Networks and Learning Systems",
+    "href": "https://ieeexplore.ieee.org/abstract/document/11475883/"
+  },
+  {
     "id": "10.1109/ACCESS.2025.3577202",
     "title": "Effective Urban Region Representation Learning Using Heterogeneous Urban Graph Attention Network (HUGAT)",
     "authors": "N. Kim, Y. Yoon",
