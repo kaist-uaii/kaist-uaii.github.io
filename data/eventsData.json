@@ -1,5 +1,30 @@
 ﻿[
   {
+    "id": "20261210-making-the-visible-audible-workshop",
+    "title": "KAIST Urban AI Institute Hosts “Making the Visible Audible” Workshop with MIT Media Lab",
+    "category": "workshop",
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "place": "Haedong Hall (Room 2602), KAIST N7",
+    "keyword": [
+      "MIT Media Lab",
+      "Sonification",
+      "Urban AI",
+      "Accessibility",
+      "Human-Centered AI",
+      "Interdisciplinary Research"
+    ],
+    "participants": "Tod Machover, Sungyoung Kim, Jin Woo Lee, Dongman Lee, Yoonjin Yoon",
+    "desc": "The KAIST Urban AI Institute hosted “Making the Visible Audible,” an interdisciplinary workshop with the MIT Media Lab, at Haedong Hall, KAIST, on December 10, 2026. The workshop brought together Professor Tod Machover from the MIT Media Lab and KAIST researchers Sungyoung Kim, Jin Woo Lee, Dongman Lee, and Yoonjin Yoon. Connecting research across music, acoustics, computing, and urban AI, the event explored how sound can offer new ways to understand complex data and spatial information.\n\nThe workshop focused on translating spaces, data, and models into sound, creating meaningful auditory experiences, and making information more accessible to people with diverse sensory and cognitive needs. The exchange offered opportunities to identify connections across disciplines and consider how AI can expand human understanding and experience. The Institute looks forward to building on these perspectives in its research on human-centered AI and urban systems.",
+    "photos": [
+      "assets/images/events/making_visible_audible_20261210_01.jpg",
+      "assets/images/events/making_visible_audible_20261210_02.jpg",
+      "assets/images/events/making_visible_audible_20261210_03.jpg"
+    ],
+    "links": [],
+    "time": "14:30–17:00 KST"
+  },
+  {
     "id": "20261103-scewc-2026-visit",
     "title": "KAIST Urban AI Institute Visits Smart City Expo World Congress 2026",
     "category": "exhibition",
