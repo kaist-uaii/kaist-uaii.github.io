@@ -112,9 +112,9 @@
     {
       "id": 5,
       "name": "Minwoo Jeong",
-      "link": "https://sites.google.com/view/minwoo-jeong",
-      "role": "Research Associate",
-      "current": "Research Associate, KAIST KUAI",
+      "link": "https://mw-jeong.github.io/",
+      "role": "Ph.D. Student",
+      "current": "Ph.D. Student, KAIST DS",
       "from": "2024.03~",
       "email": "minwoo5003@kaist.ac.kr",
       "edu": [
@@ -127,7 +127,7 @@
       "photo": "assets/images/people/5.jpg",
       "lab": "STIL",
       "labFull": "Spacetime Intelligence Lab",
-      "position": ["Research Associate in Spacetime Intelligence Lab"]
+      "position": ["Ph.D. Student in Graduate School of Data Science"]
     },
     {
       "id": 7,
