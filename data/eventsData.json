@@ -1,5 +1,29 @@
 ﻿[
   {
+    "id": "20261218-brain-pool-alumni",
+    "title": "KAIST Urban AI Institute Presents Joint Research at 2026 Brain Pool Alumni",
+    "category": "conference",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "place": "The Ambassador Seoul – A Pullman Hotel, Seoul",
+    "keyword": [
+      "Brain Pool",
+      "Urban AI",
+      "Geospatial AI",
+      "Climate AI",
+      "Physical AI",
+      "International Collaboration"
+    ],
+    "participants": "Prof. Yoonjin Yoon (KAIST Urban AI Institute)",
+    "desc": "Professor Yoonjin Yoon of the KAIST Urban AI Institute presented the second-year progress of the Brain Pool Global Hub for Urban AI at the 2026 Brain Pool Alumni gathering (Global Research Network Seoul 2026) on December 18, 2026, at The Ambassador Seoul – A Pullman Hotel. Her presentation, “Advancing Urban AI through Global Collaboration,” described how Brain Pool fellows, KAIST researchers, and graduate students work together through research stays, joint supervision, and collaborative projects.\n\nThe presentation covered three research areas: Geospatial AI, including urban air mobility simulation and campus digital twins; Climate AI, including research on climate-tech startup ecosystems and the Climate DEN prototype; and Physical AI, including methods that apply control theory to robot learning. Professor Yoon also outlined the project’s plans for 2027, including advancing joint manuscripts, releasing datasets and tools, and developing follow-up research with international partners.",
+    "photos": [
+      "assets/images/events/brain_pool_alumni_20261218_01.jpg",
+      "assets/images/events/brain_pool_alumni_20261218_02.jpg"
+    ],
+    "links": [],
+    "time": ""
+  },
+  {
     "id": "20261210-making-the-visible-audible-workshop",
     "title": "KAIST Urban AI Institute Hosts “Making the Visible Audible” Workshop with MIT Media Lab",
     "category": "workshop",
