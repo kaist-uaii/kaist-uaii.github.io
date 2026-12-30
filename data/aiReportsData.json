@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ai-report-20261230-seoul-extreme-heat",
+    "title": "How Do Seoul's Commercial Districts Respond to Extreme Heat?",
+    "date": "2026-12-30",
+    "category": "AI Report",
+    "desc": "To show the general public and policymakers in Seoul how extreme heat touches the livelihoods of local merchants, we prepared an AI-written report on our study of how retail sales change on extremely hot days, drawing on 2024 card transactions from 422 neighborhoods across the city.\n\nThe report was written by Claude Opus 5.6, Anthropic’s AI model, and reviewed by our researchers.\n\nYou can read the full report below.",
+    "cover": "assets/20261230-seoul-extreme-heat-cover.png",
+    "pdf": "assets/20261230-seoul-extreme-heat-report.pdf",
+    "subtitle": "(서울의 상권은 폭염에 어떻게 반응하는가)",
+    "projectUrl": "https://spacetime.kaist.ac.kr/#/research/uhus"
+  }
+]

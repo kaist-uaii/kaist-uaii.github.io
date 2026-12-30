@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -215,6 +215,71 @@
             background: #f8fafc !important;
             transform: translateY(-3px);
             box-shadow: 0 8px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(37,99,235,0.08);
+        }
+
+        /* AI Report expanded content: cover and description */
+        .ai-report-content {
+            display: grid;
+            grid-template-columns: minmax(108px, 26%) minmax(0, 1fr);
+            align-items: start;
+            gap: 20px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 16px;
+        }
+        .ai-report-content.no-cover {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .ai-report-cover {
+            display: block;
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #fff;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .ai-report-cover:hover, .ai-report-cover:focus-visible {
+            border-color: #2563eb;
+            box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+        }
+        .ai-report-cover img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .ai-report-summary { min-width: 0; }
+        .ai-report-subtitle {
+            font-size: .85rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #64748b;
+            margin: 0;
+        }
+        .ai-report-body {
+            color: #334155;
+            font-size: .94rem;
+            line-height: 1.75;
+            overflow-wrap: break-word;
+        }
+        .ai-report-body p { margin: 0 0 13px; }
+        .ai-report-body p:last-child { margin-bottom: 8px; }
+        .ai-report-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 5px 18px;
+        }
+        .ai-report-download {
+            display: inline-block;
+            font-size: .89rem;
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        .ai-report-download:hover { color: #1e3a8a; }
+        @media (max-width: 520px) {
+            .ai-report-content { grid-template-columns: 1fr; gap: 16px; }
+            .ai-report-cover { max-width: 160px; }
         }
 
         .badge {
@@ -439,6 +504,18 @@
                 });
         }
 
+        function loadAIReportsData() {
+            return fetch("./data/aiReportsData.json", { cache: "no-store" })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("Failed to load aiReportsData.json");
+                    return res.json();
+                })
+                .catch(function (err) {
+                    console.error(err);
+                    return [];
+                });
+        }
+
         function loadPressData() {
             const url = "./data/pressData.json";
             return fetch(url, { cache: "no-store" })
@@ -630,7 +707,7 @@
 
                 // Year options: items matching search + category (ignoring year)
                 var yearPool = allEvents.filter(function (ev) {
-                    var matchSearch = !q || [ev.title || "", ev.place || "", ev.desc || ""].join(" ").toLowerCase().indexOf(q) !== -1;
+                    var matchSearch = !q || [ev.title || "", ev.subtitle || "", ev.place || "", ev.desc || ""].join(" ").toLowerCase().indexOf(q) !== -1;
                     var matchCat = !category || (ev.category || "").toLowerCase() === category.toLowerCase();
                     return matchSearch && matchCat;
                 });
@@ -638,7 +715,7 @@
 
                 // Category chips: items matching search + year (ignoring category)
                 var catPool = allEvents.filter(function (ev) {
-                    var matchSearch = !q || [ev.title || "", ev.place || "", ev.desc || ""].join(" ").toLowerCase().indexOf(q) !== -1;
+                    var matchSearch = !q || [ev.title || "", ev.subtitle || "", ev.place || "", ev.desc || ""].join(" ").toLowerCase().indexOf(q) !== -1;
                     var matchYear = !year || (ev.start && String(extractYear(ev.start)) === year);
                     return matchSearch && matchYear;
                 });
@@ -657,6 +734,7 @@
                     if (q) {
                         var haystack = [
                             ev.title || "",
+                            ev.subtitle || "",
                             ev.place || "",
                             ev.desc || ""
                         ].join(" ").toLowerCase();
@@ -690,6 +768,7 @@
             }
 
             function buildExpandedContent(ev) {
+                if (ev.category === "AI Report" && ev.pdf) return buildAIReportContent(ev);
                 var html = '';
 
                 var dateRange = formatRange(ev.start, ev.end);
@@ -759,6 +838,33 @@
                 return html;
             }
 
+            function escapeReportText(value) {
+                return String(value || "").replace(/[&<>"']/g, function (ch) {
+                    return {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[ch];
+                });
+            }
+
+            function buildAIReportContent(ev) {
+                var pdf = escapeReportText(ev.pdf);
+                var projectUrl = escapeReportText(ev.projectUrl);
+                var cover = escapeReportText(ev.cover);
+                var title = escapeReportText(ev.title);
+                var body = String(ev.desc || "").split(/\n\s*\n/).filter(Boolean).map(function (paragraph) {
+                    return '<p>' + escapeReportText(paragraph) + '</p>';
+                }).join("");
+                return '<div class="ai-report-content' + (cover ? '' : ' no-cover') + '">' +
+                    (cover ? '<a class="ai-report-cover" href="' + pdf + '" target="_blank" rel="noopener noreferrer" aria-label="Open original report PDF" onclick="event.stopPropagation()">' +
+                        '<img src="' + cover + '" alt="' + title + ' — report cover" width="708" height="1000" loading="lazy"></a>' : '') +
+                    '<div class="ai-report-summary">' +
+                        '<div class="ai-report-body">' + body + '</div>' +
+                        '<div class="ai-report-links">' +
+                            '<a class="ai-report-download" href="' + pdf + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Read the full report (PDF, Korean) &rarr;</a>' +
+                            (projectUrl ? '<a class="ai-report-download" href="' + projectUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">View the project &rarr;</a>' : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
             function createItemElement(ev, idx) {
                 var wrapper = document.createElement("div");
                 wrapper.className = "events-list-item cursor-pointer px-4 py-4 md:px-5 md:py-5";
@@ -805,10 +911,12 @@
                             <div style="font-size:11px;color:#94a3b8;margin-top:4px;">${subDateText}</div>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="flex flex-wrap items-center gap-2 justify-between">
+                            <div class="${ev.category === "AI Report" && ev.subtitle ? "flex flex-col items-start gap-2" : "flex flex-wrap items-center gap-2 justify-between"}">
                                 <h3 class="text-base md:text-lg font-semibold" style="color:#0f172a;line-height:1.35;">
                                     ${ev.title || "Untitled"}${ev.number ? ` <span style="font-size:12px;font-weight:500;color:#64748b;">#${ev.number.replace(/\D/g,'')}</span>` : ""}
                                 </h3>
+                                ${ev.category === "AI Report" && ev.subtitle
+                                    ? `<p class="ai-report-subtitle" lang="ko">${escapeReportText(ev.subtitle)}</p>` : ""}
                                 <div class="flex items-center gap-2 shrink-0">
                                     <span class="badge inline-flex items-center px-2 py-1 rounded-full font-semibold uppercase" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">
                                         ${ev.label}
@@ -929,7 +1037,7 @@
                 var evCount = 0, pubCount = 0, pressCount = 0;
                 events.forEach(function(e) {
                     var cat = (e.category || "").toLowerCase();
-                    if (cat === "publication" || cat === "conference") pubCount++;
+                    if (cat === "publication" || cat === "conference" || cat === "ai report") pubCount++;
                     else if (cat === "press") pressCount++;
                     else evCount++;
                 });
@@ -949,7 +1057,8 @@
                 loadPublicationsData(),
                 loadNationalData(),
                 loadInternationalData(),
-                loadPressData()
+                loadPressData(),
+                loadAIReportsData()
             ]).then(function (results) {
                 var events = (Array.isArray(results[0]) ? results[0] : []).filter(function (item) { return !item.hidden; });
                 var meetings = Array.isArray(results[1]) ? results[1] : [];
@@ -957,6 +1066,7 @@
                 var national = Array.isArray(results[3]) ? results[3] : [];
                 var international = Array.isArray(results[4]) ? results[4] : [];
                 var press = Array.isArray(results[5]) ? results[5] : [];
+                var aiReports = Array.isArray(results[6]) ? results[6].filter(function (item) { return !item.hidden; }) : [];
 
                 function normalizeDate(value) {
                     if (!value) return "";
@@ -1045,6 +1155,24 @@
                     };
                 }
 
+                function mapAIReportItem(item) {
+                    return {
+                        id: item.id || item.title,
+                        title: item.title || "Untitled AI Report",
+                        subtitle: item.subtitle || "",
+                        desc: item.desc || "",
+                        start: normalizeDate(item.date),
+                        end: "",
+                        category: "AI Report",
+                        label: "AI Report",
+                        place: "",
+                        cover: item.cover || "",
+                        pdf: item.pdf || "",
+                        projectUrl: item.projectUrl || "",
+                        pinned: false
+                    };
+                }
+
                 function mapPressItem(item) {
                     return {
                         id: item.id || item.title,
@@ -1069,7 +1197,8 @@
                     .concat(publications.map(mapPublicationItem))
                     .concat(national.map(mapNationalItem))
                     .concat(international.map(mapInternationalItem))
-                    .concat(press.map(mapPressItem));
+                    .concat(press.map(mapPressItem))
+                    .concat(aiReports.map(mapAIReportItem));
 
                 if (!allEvents.length) {
                     eventsListEl.innerHTML =
